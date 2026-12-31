@@ -7,7 +7,7 @@ android {
  compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
  kotlinOptions { jvmTarget = "17" }
  buildFeatures { compose = true; aidl = true; buildConfig = true }
- packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+ packaging { resources.excludes += listOf("/META-INF/{AL2.0,LGPL2.1}", "META-INF/LICENSE.md", "META-INF/LICENSE.txt", "META-INF/NOTICE.md", "META-INF/NOTICE.txt") }
 }
 dependencies {
  val bom = platform("androidx.compose:compose-bom:2024.09.03")
