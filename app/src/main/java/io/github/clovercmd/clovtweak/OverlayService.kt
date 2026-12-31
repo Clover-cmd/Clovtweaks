@@ -73,14 +73,14 @@ class OverlayService : Service() {
         wm = getSystemService(WindowManager::class.java)
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.argb(190, 11, 17, 20))
+            setBackgroundColor(Color.argb(225, 12, 2, 4))
             setPadding(24, 18, 24, 18)
         }
-        label = TextView(this).apply { setTextColor(Color.WHITE); textSize = 13f; text = "ClovTweak" }
+        label = TextView(this).apply { setTextColor(Color.rgb(255, 225, 228)); textSize = 13f; text = "ClovTweak" }
         root.addView(label)
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         fun btn(text: String, action: () -> Unit) = Button(this).apply {
-            this.text = text; textSize = 11f; setOnClickListener { action() }
+            this.text = text; textSize = 11f; setTextColor(Color.WHITE); setBackgroundColor(Color.rgb(143, 16, 32)); setOnClickListener { action() }
         }
         row.addView(btn("DND") {
             scope.launch {
@@ -104,6 +104,23 @@ class OverlayService : Service() {
                 val r = Access.exec(this@OverlayService, "screenrecord --time-limit 60 $name")
                 recording = false
                 Toast.makeText(this@OverlayService, if (r.ok) name else "Record needs shell access", Toast.LENGTH_LONG).show()
+            }
+        })
+        row.addView(btn("Boost") {
+            scope.launch {
+                val ids = listOf("anim", "blur", "refresh", "dnd")
+                var ok = 0
+                ids.forEach { id ->
+                    val t = Tweaks.all.first { it.id == id }
+                    if (Tweaks.set(this@OverlayService, t, true).ok) ok++
+                }
+                Toast.makeText(this@OverlayService, if (ok > 0) "Boost: $ok tweaks on" else "Boost needs shell access", Toast.LENGTH_SHORT).show()
+            }
+        })
+        row.addView(btn("Net") {
+            scope.launch {
+                val n = NetTest.run()
+                Toast.makeText(this@OverlayService, "Ping %.0f ms • %.1f Mbps".format(n.pingMs, n.downMbps), Toast.LENGTH_LONG).show()
             }
         })
         row.addView(btn("X") { stopSelf() })

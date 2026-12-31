@@ -33,11 +33,11 @@ import kotlinx.coroutines.launch
 
 class ClovApp : Application() { override fun onCreate() { super.onCreate(); Access.init(this) } }
 
-private val Bg = Color(0xFF0B1114)
-private val Card = Color(0xCC162127)
-private val Lime = Color(0xFFB7F04A)
-private val Cyan = Color(0xFF53D8E8)
-private val Muted = Color(0xFF9FB2BA)
+private val Bg = Color(0xFF070304)
+private val Card = Color(0xE61A0709)
+private val Crimson = Color(0xFFFF2638)
+private val Ember = Color(0xFFFF7A45)
+private val Muted = Color(0xFFC9A7AA)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -51,7 +51,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun ClovTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = darkColorScheme(primary = Lime, secondary = Cyan, background = Bg, surface = Color(0xFF162127), onBackground = Color.White, onSurface = Color.White),
+        colorScheme = darkColorScheme(primary = Crimson, onPrimary = Color.White, secondary = Ember, background = Bg, surface = Color(0xFF1A0709), surfaceVariant = Color(0xFF2A0B10), onBackground = Color.White, onSurface = Color.White, error = Color(0xFFFF5263)),
         content = content,
     )
 }
@@ -60,7 +60,7 @@ fun ClovTheme(content: @Composable () -> Unit) {
 fun Glass(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier.clip(RoundedCornerShape(22.dp)).background(Card)
-            .border(1.dp, Color(0x33FFFFFF), RoundedCornerShape(22.dp)).padding(16.dp),
+            .border(1.dp, Color(0x66FF2638), RoundedCornerShape(22.dp)).padding(16.dp),
         content = content,
     )
 }
@@ -102,7 +102,7 @@ fun App() {
     Scaffold(
         containerColor = Bg,
         bottomBar = {
-            NavigationBar(containerColor = Color(0xFF101A1F)) {
+            NavigationBar(containerColor = Color(0xFF120406)) {
                 tabs.forEachIndexed { i, (label, icon) ->
                     NavigationBarItem(selected = tab == i, onClick = { tab = i },
                         icon = { Icon(icon, label) }, label = { Text(label, fontSize = 11.sp) })
@@ -110,7 +110,7 @@ fun App() {
             }
         },
     ) { pad ->
-        Box(Modifier.fillMaxSize().padding(pad).background(Brush.verticalGradient(listOf(Color(0xFF10202A), Bg)))) {
+        Box(Modifier.fillMaxSize().padding(pad).background(Brush.verticalGradient(listOf(Color(0xFF2A0509), Bg)))) {
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 item {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -121,12 +121,12 @@ fun App() {
                         TextButton(onClick = {
                             lang = if (en) "id" else "en"
                             prefs.edit().putString("lang", lang).apply()
-                        }) { Text(if (en) "ID" else "EN", color = Lime, fontWeight = FontWeight.Bold) }
+                        }) { Text(if (en) "ID" else "EN", color = Crimson, fontWeight = FontWeight.Bold) }
                     }
                     Spacer(Modifier.height(8.dp))
                     Glass(Modifier.fillMaxWidth()) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(if (Access.hasShell()) Icons.Filled.CheckCircle else Icons.Filled.Warning, null, tint = if (Access.hasShell()) Lime else Color(0xFFFFC857))
+                            Icon(if (Access.hasShell()) Icons.Filled.CheckCircle else Icons.Filled.Warning, null, tint = if (Access.hasShell()) Crimson else Color(0xFFFFC857))
                             Spacer(Modifier.width(8.dp))
                             Text(if (en) access.en else access.id, fontWeight = FontWeight.SemiBold)
                         }
@@ -135,7 +135,7 @@ fun App() {
                               "Tweaks need Shizuku or Wireless ADB. Dashboard & network test work without access."),
                             color = Muted, fontSize = 13.sp)
                     }
-                    if (message.isNotBlank()) { Spacer(Modifier.height(8.dp)); Text(message, color = Cyan) }
+                    if (message.isNotBlank()) { Spacer(Modifier.height(8.dp)); Text(message, color = Ember) }
                 }
 
                 when (tab) {
@@ -159,7 +159,7 @@ fun App() {
                                 Spacer(Modifier.height(12.dp))
                                 LinearProgressIndicator(
                                     progress = { (metrics.ramUsedGb / metrics.ramTotalGb.coerceAtLeast(0.1)).toFloat().coerceIn(0f, 1f) },
-                                    modifier = Modifier.fillMaxWidth(), color = Lime, trackColor = Color(0xFF26343C))
+                                    modifier = Modifier.fillMaxWidth(), color = Crimson, trackColor = Color(0xFF3A1116))
                                 Text(s("Pemakaian RAM", "RAM usage"), color = Muted, fontSize = 12.sp)
                             }
                         }
@@ -203,7 +203,7 @@ fun App() {
                         item {
                             Button(onClick = {
                                 scope.launch { val n = Tweaks.rollbackAll(ctx); message = s("$n tweak dikembalikan ke nilai awal.", "$n tweaks restored to original values.") }
-                            }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A2E2E))) {
+                            }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8F1020))) {
                                 Text(s("Rollback semua tweak", "Rollback all tweaks"), color = Color.White)
                             }
                             Spacer(Modifier.height(8.dp))
@@ -316,7 +316,7 @@ fun ToolsSection(en: Boolean, metrics: Metrics, onMessage: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Glass(Modifier.fillMaxWidth()) {
             Text(s("Performance Check", "Performance Check"), fontWeight = FontWeight.Bold, fontSize = 18.sp)
-            if (issues.isEmpty()) Text(s("Tidak ada penyebab lag terdeteksi. Gas main.", "No lag causes detected. Good to play."), color = Lime)
+            if (issues.isEmpty()) Text(s("Tidak ada penyebab lag terdeteksi. Gas main.", "No lag causes detected. Good to play."), color = Crimson)
             issues.forEach { (text, tweakId) ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(text, Modifier.weight(1f), color = Muted, fontSize = 13.sp)
