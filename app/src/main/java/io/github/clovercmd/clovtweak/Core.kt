@@ -111,7 +111,7 @@ object Access {
 
     suspend fun exec(ctx: Context, command: String): ShellResult = withContext(Dispatchers.IO) {
         try {
-            adb?.let { val r = it.shell(command); return@withContext ShellResult(0, r.output.trim()) }
+            adb?.let { val r = it.shell(command); return@withContext ShellResult(r.exitCode, r.output.trim()) }
             if (_state.value != AccessState.SHIZUKU) return@withContext ShellResult(-1, "No shell access")
             val s = bindShizuku() ?: return@withContext ShellResult(-1, "Shizuku service bind failed")
             val raw = s.execute(command)
